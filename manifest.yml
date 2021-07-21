@@ -1,0 +1,13 @@
+---
+name: Jupyter Lab
+category: Interactive Apps
+subcategory: Servers
+role: batch_connect
+description: |
+  This app will launch a [Jupyter Lab] server using [Python].
+  
+  [GPU specification] is optional for the clusters and partitions that have them.
+
+  [Jupyter Lab]: https://jupyter.org/
+  [Python]: https://www.python.org/
+  [GPU specification]: https://hcc.unl.edu/docs/submitting_jobs/submitting_gpu_jobs/

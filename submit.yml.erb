@@ -1,0 +1,28 @@
+# Job submission configuration file
+<%-
+cores = bc_num_cores.blank? ? 1 : bc_num_cores.to_i
+mem = bc_memory.blank? ? 1 : bc_memory.to_i
+nodes = bc_num_slots.blank? ? 1 : bc_num_slots.to_i
+%>
+---
+batch_connect:
+  template: "basic"
+
+script:
+  email: ["<%= bc_email_address.strip %>"]
+  # Slurm option is mem, memory is passed from the form
+  native:
+    - "--mem"
+    - "<%= mem %>GB"
+    - "--licenses"
+    - "common"
+    - "--ntasks-per-node"
+    - "<%= cores %>"
+    - "--nodes"
+    - "<%= nodes %>"
+    - "--constraint"
+    - "<%= bc_constraint.strip %>"
+    - "--gres"
+    - "<%= bc_gres.strip %>"
+    - "--reservation"
+    - "<%= bc_reservation.strip %>"

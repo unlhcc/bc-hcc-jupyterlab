@@ -1,0 +1,88 @@
+---
+title: "Jupyter Lab"
+description: |
+  This app will launch a Jupyter Lab server.
+
+# Define attributes that aren't meant to be modified by the user nor visible in the form
+attributes:
+  modules: "anaconda"
+  extra_jupyter_args: ""
+  bc_queue:
+    label: "Partition selection"
+    value: "jupyter"
+    help: |
+      - `jupyter` - Resources reserved for Jupyter notebooks.
+      - `batch` - The general batch queue.
+      - `gpu` - The gpu partition.
+      - *other partitions may be specified if your account has access*
+
+      **Please note**: Jobs are limited to one per user in the `jupyter` partition to minimize
+      wait time. Use the `batch` or another partition if you would like to run multiple sessions.
+  bc_num_slots: 1
+  bc_num_cores:
+    widget: "number_field"
+    label: "Number of cores"
+    help: "Number of cores requested on a node (min 1, max 8)"
+    min: 1
+    max: 8
+    step: 1
+    value: "1"
+    id: "num_cores"
+  bc_num_hours:
+    widget: "number_field"
+    label: "Running time in hours"
+    help: "Maximum runtime in hours of Jupyter notebook (min 1, max 8)"
+    min: 1
+    max: 8
+    step: 1
+    value: "1"
+  bc_memory:
+    widget: "number_field"
+    label: "Requested RAM in GBs"
+    help: "Maximum memory requested for Jupyter notebook (min 1GB, max 32GBs)"
+    min: 1
+    max: 32
+    step: 1
+    value: "1"
+    id: "memory"
+  bc_gres:
+    widget: "text_field"
+    label: "GRES"
+    help: "This field is used primarily for gpu submissions. You must specify a gres of at least `gpu` when using the GPU partition. Other possible values may be [found here](https://hcc.unl.edu/docs/submitting_jobs/submitting_gpu_jobs/#requesting-gpu-resources-in-your-slurm-script)."
+    value: ''
+  bc_constraint:
+    widget: "text_field"
+    label: "Job Constraints"
+    help: "Additional constraints for the job. Primarily used for specifying a [GPU type](https://hcc.unl.edu/docs/submitting_jobs/submitting_gpu_jobs/#available-gpus) or [node type](https://hcc.unl.edu/docs/submitting_jobs/partitions/#use-of-infiniband-or-opa)."
+  bc_email_address:
+    widget: "email_field"
+    value: ""
+    label: "Email"
+    help: "Email address used for notifications"
+  bc_reservation:
+    widget: "text_field"
+    label: "Reservation"
+    help: "Submit to a specific reservation if your account has access."
+    value: ''
+  working_dir:
+    label: "Working Directory"
+    data-filepicker: true
+    data-target-file-type: dirs  # Valid values are: files, dirs, or both
+    readonly: false
+    help: "Select your Notebook directory; defaults to $HOME"
+
+# Define all attributes, visible or not
+form:
+  - modules
+  - extra_jupyter_args
+  - working_dir
+  - bc_num_slots
+  - bc_num_cores
+  - bc_num_hours
+  - bc_memory
+  - bc_queue
+  - bc_reservation
+  - bc_gres
+  - bc_constraint
+  - bc_email_address
+  - bc_email_on_started
