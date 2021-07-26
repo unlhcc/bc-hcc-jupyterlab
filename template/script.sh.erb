@@ -1,5 +1,18 @@
 #!/bin/bash
 
+<%
+
+ jupyter_root = '/util/opt/anaconda/deployed-conda-envs/packages/jupyterlab/envs/jupyterlab-3.0.16'
+
+ # add supplemental group home directories to the jupyter kernel search path
+ u = OodSupport::User.new
+ groups = u.groups.map(&:name)
+ all_dirs = groups.map { |g| Pathname.new("/home/#{g}/#{User.new.name}/.local/share/jupyter") }
+ valid_dirs = all_dirs.select {|p| p.directory? && p.readable? && p.executable? }
+ jupyter_dirs = valid_dirs.join(':')
+
+%>
+
 # Set working directory to home directory
 cd "${HOME}"
 
@@ -14,8 +27,13 @@ conda activate base
 #unset XDG_RUNTIME_DIR
 #export XDG_RUNTIME_DIR=""
 
+# Set search path for kernels
+export JUPYTER_PATH=<%= jupyter_dirs.to_s %>:<%= jupyter_root.to_s %>/share/hcc-jupyter-kernels/common:<%= jupyter_root.to_s %>/share/hcc-jupyter-kernels/<%= session.cluster_id %>
+
+
 # List available kernels for debugging purposes
 #set -x
+jupyter --paths
 jupyter kernelspec list
 { set +x; } 2>/dev/null
 echo "TTT - $(date)"
