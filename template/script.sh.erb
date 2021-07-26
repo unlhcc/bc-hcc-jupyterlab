@@ -7,8 +7,8 @@ cd "${HOME}"
 # Start Jupyter Notebook Server
 #
 module purge
-module load anaconda
-conda activate /util/opt/anaconda/deployed-conda-envs/packages/jupyterlab/envs/jupyterlab-3.0.16
+source <%= jupyter_root.to_s %>/etc/profile.d/conda.sh
+conda activate base
 
 # Workaround for directory permission error
 #unset XDG_RUNTIME_DIR
