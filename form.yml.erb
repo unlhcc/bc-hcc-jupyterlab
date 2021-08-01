@@ -1,7 +1,26 @@
+<%
+
+  cluster = `hostname`.strip.split('.')[1].to_s
+  if cluster=="crane" then
+    gpu_partition="
+      - `gpu` - The gpu partition."
+    gpu_help="To request a gpu, select the `gpu` partition and specify `gpu` for the `GRES` field."
+    gpu_help+="You may optionally request a specific [GPU type](https://hcc.unl.edu/docs/submitting_jobs/submitting_gpu_jobs/#available-gpus) by using the `Job Constraints` field."
+  else
+    gpu_partition=""
+    gpu_help=""
+  end
+%>
+
 ---
 title: "Jupyter Lab"
 description: |
-  This app will launch a Jupyter Lab server.
+  This app will launch a [Jupyter Lab] server using [Python].
+
+  [Jupyter Lab]: https://jupyter.org/
+  [Python]: https://www.python.org/
+
+  <%= gpu_help.to_s %>
 
 # Define attributes that aren't meant to be modified by the user nor visible in the form
 attributes:
@@ -11,9 +30,8 @@ attributes:
     label: "Partition selection"
     value: "jupyter"
     help: |
-      - `jupyter` - Resources reserved for Jupyter notebooks.
+      - `jupyter` - Resources reserved for Jupyter notebooks.<%= gpu_partition.to_s %>
       - `batch` - The general batch queue.
-      - `gpu` - The gpu partition.
       - *other partitions may be specified if your account has access*
 
       **Please note**: Jobs are limited to one per user in the `jupyter` partition to minimize
