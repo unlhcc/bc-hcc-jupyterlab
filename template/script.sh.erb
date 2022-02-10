@@ -16,7 +16,9 @@
 # Set working directory to home directory
 cd "${HOME}"
 
-#
+# Stop people shooting themselves in the foot
+export PYTHONNOUSERSITE=1
+
 # Start Jupyter Notebook Server
 #
 module purge
