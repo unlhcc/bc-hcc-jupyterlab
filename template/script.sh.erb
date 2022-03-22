@@ -4,11 +4,14 @@
 
  jupyter_root = '/util/opt/anaconda/deployed-conda-envs/packages/jupyterlab/envs/jupyterlab-3.0.16'
 
- # add supplemental group home directories to the jupyter kernel search path
+ # add supplemental group home directories and group shared directories to the jupyter kernel search path
  u = OodSupport::User.new
  groups = u.groups.map(&:name)
- all_dirs = groups.map { |g| Pathname.new("/home/#{g}/#{User.new.name}/.local/share/jupyter") }
- valid_dirs = all_dirs.select {|p| p.directory? && p.readable? && p.executable? }
+ all_user_dirs = groups.map { |g| Pathname.new("/home/#{g}/#{User.new.name}/.local/share/jupyter") }
+ valid_user_dirs = all_user_dirs.select {|p| p.directory? && p.readable? && p.executable? }
+ all_group_dirs = groups.map { |g| Pathname.new("/home/#{g}/shared/jupyter") }
+ valid_group_dirs = all_group_dirs.select {|p| p.directory? && p.readable? && p.executable? }
+ valid_dirs = valid_user_dirs + valid_group_dirs
  jupyter_dirs = valid_dirs.join(':')
 
 %>
