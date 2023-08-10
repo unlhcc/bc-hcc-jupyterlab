@@ -89,11 +89,24 @@ attributes:
     data-target-file-type: dirs  # Valid values are: files, dirs, or both
     readonly: false
     help: "Select your Notebook directory; defaults to $HOME"
+  jupyterlab_version:
+    widget: select
+    label: "Jupyter Lab version"
+    help: "This defines the version of Jupyter Lab you want to load."
+    options:
+      - [
+          "3.4", "3.4.5",
+        ]
+      - [
+          "4.0", "4.0.4",
+        ]
+
 
 # Define all attributes, visible or not
 form:
   - modules
   - extra_jupyter_args
+  - jupyterlab_version
   - working_dir
   - bc_num_slots
   - bc_num_cores

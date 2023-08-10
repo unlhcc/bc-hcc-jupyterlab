@@ -2,7 +2,8 @@
 
 <%
 
- jupyter_root = '/util/opt/anaconda/deployed-conda-envs/packages/jupyterlab/envs/jupyterlab-3.4.5'
+ jupyterlab_version = context.jupyterlab_version.blank? ? "3.4.5" : context.jupyterlab_version.strip
+ jupyter_root = '/util/opt/anaconda/deployed-conda-envs/packages/jupyterlab/envs/jupyterlab-' + jupyterlab_version
 
  # add supplemental group home directories and group shared directories to the jupyter kernel search path
  u = OodSupport::User.new
