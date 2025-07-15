@@ -30,8 +30,9 @@ attributes:
     label: "Partition selection"
     value: "jupyter"
     help: |
-      - `jupyter` - Resources reserved for Jupyter notebooks.<%= gpu_partition.to_s %>
-      - `batch` - The general batch queue.
+      - `jupyter` - CPU-only resources reserved for Jupyter notebooks.<%= gpu_partition.to_s %>
+      - `batch` - The general batch queue (CPU-only).
+      - `gpu` - The general GPU queue.
       - *other partitions may be specified if your account has access*
 
       **Please note**: Jobs are limited to one per user in the `jupyter` partition to minimize
